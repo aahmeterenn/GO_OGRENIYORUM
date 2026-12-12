@@ -42,13 +42,14 @@ func (n Nakit)KomisyonHesapla(toplamTutar float64)float64{
 }
 
 func(n Nakit)Ode(toplamTutar float64){
-	fmt.Printf("Toplam ödenen tutar: %.2f\n",toplamTutar)
+	fmt.Printf("Nakit (%s) ödenen toplam tutar: %.2f %s\n", n.ParaBirimi, toplamTutar, n.ParaBirimi)
 }
 
 func odemeYap(o OdemeYontemi,tutar float64){
 	komisyon := o.KomisyonHesapla(tutar)
 	toplam := tutar + komisyon
 	o.Ode(toplam)
+	fmt.Printf("Komisyon: %.2f TL\n---\n", komisyon)
 }
 
 func main(){
