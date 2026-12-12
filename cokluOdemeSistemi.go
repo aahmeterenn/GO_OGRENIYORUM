@@ -4,29 +4,29 @@ import (
 	"fmt"
 )
 
-type OdemeYontemi interface (
+type OdemeYontemi interface {
 	KomisyonHesapla(tutar float64) float64
-	Ode(toplam tutar float64)
-)
+	Ode(toplamTutar float64)
+}
 
-type KrediKarti struct(
+type KrediKarti struct{
 	KartSahibi string
-)
+}
 
-type Havale struct(
+type Havale struct{
 	Banka string
-)
+}
 
-type Nakit struct(
+type Nakit struct{
 	ParaBirimi string
-)
+}
 
 func (k KrediKarti)KomisyonHesapla(tutar float64) float64{ // kredi kartı struct
 	return tutar * 0.02 
 }	
 
 func (k KrediKarti)Ode(toplamTutar float64){ // kredi kartı struct
-	fmt.Printf("Kart sahibi: %s\nÖdenen toplam tutar:%.2f",k.KartSahibi, toplamTutar)
+	fmt.Printf("Kart sahibi: %s\nÖdenen toplam tutar: %.2f ",k.KartSahibi, toplamTutar)
 }
 
 func (h Havale)KomisyonHesapla(tutar float64)float64{ //havale struct
@@ -34,15 +34,15 @@ func (h Havale)KomisyonHesapla(tutar float64)float64{ //havale struct
 }
 
 func (h Havale)Ode(toplamTutar float64){//havale struct
-	fmt.Printf("Banka adı: %s\n Ödenen toplam tutar:%.2fTL\n", h.Banka,toplamTutar)
+	fmt.Printf("Banka adı: %s\nÖdenen toplam tutar: %.2fTL\n", h.Banka,toplamTutar)
 }
 
-func (n Nakit)KomisyonHesapla(toplamTutar float64){
+func (n Nakit)KomisyonHesapla(toplamTutar float64)float64{
 	return 0
 }
 
 func(n Nakit)Ode(toplamTutar float64){
-	fmt.Printf("Toplam ödenen tutar: %.2f %s",toplamTutar)
+	fmt.Printf("Toplam ödenen tutar: %.2f\n",toplamTutar)
 }
 
 func odemeYap(o OdemeYontemi,tutar float64){
@@ -58,7 +58,7 @@ func main(){
 			Nakit{ParaBirimi: "TL"},
 }
 
-for_,yontem := range islemler{
+for _, yontem := range islemler{
 	odemeYap(yontem,1000)
 }
 }
