@@ -38,4 +38,4 @@ for _, siparis:= range siparisler{
 
 	gecenSure :=  time.Since(baslangic).Seconds()
 	fmt.Printf("Gecen süre: %.2f saniye\n", gecenSure)
-}
+ }  
